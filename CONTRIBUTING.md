@@ -39,7 +39,7 @@ pytest -q
 ## 提交与发版
 
 - 提交信息建议用约定式前缀：`feat:` / `fix:` / `docs:` / `test:` / `chore:` / `ci:`。
-- 版本策略：当前 `0.1.0`，不做 PyPI 发布，以本地 editable / vendor 方式接入（详见 `CONTRACT.md` §6）。
+- 版本策略：当前 `0.2.0`，不做 PyPI 发布，以本地 editable / vendor 方式接入（详见 `CONTRACT.md` §6）。
 
 ## 报告问题
 

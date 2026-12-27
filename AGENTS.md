@@ -39,7 +39,7 @@
 - 项目内 `.venv/`（Python 3.13）。测试：`.venv\Scripts\python.exe -m pytest -q`
 - 行宽 120；提交前 `ruff check src tests`（规则集固定在 `pyproject.toml`，避免 ruff 版本漂移）
 - 版本号：`pyproject.toml` 的 `version` 与 `src/powerpath_core/__init__.py` 的 `__version__` **必须一致**。
-- 当前 **0.1.0**，**不做 PyPI 发布**，以本地 editable / vendor 方式接入。
+- 当前 **0.2.0**，**不做 PyPI 发布**，以本地 editable / vendor 方式接入。
 
 ## 5. 公式可追溯（硬性）
 

@@ -40,12 +40,12 @@
 
 ## 6. 版本策略
 
-- 当前 `0.1.0`，不做 PyPI 发布；接入用 **git 安装**（`pip install "powerpath-core @ git+https://github.com/fangyuan7577/powerpath-core@v0.1.0"`）、本地 editable（`pip install -e ../powerpath-core`）或 vendor。
+- 当前 `0.2.0`，不做 PyPI 发布；接入用 **git 安装**（`pip install "powerpath-core @ git+https://github.com/fangyuan7577/powerpath-core@v0.2.0"`）、本地 editable（`pip install -e ../powerpath-core`）或 vendor。
 - 破坏性变更（改函数签名/口径）→ 升 minor，并在本文件记录迁移说明。
 
 ## 7. vendor 规则（唯一源）
 
-**以本仓库 tag `v0.1.0` 所指提交为唯一源**，产品仓不得单独改动 vendor 副本。
+**以本仓库 tag `v0.2.0` 所指提交为唯一源**，产品仓不得单独改动 vendor 副本。
 
 | 接入仓 | vendor 位置 | 方式 |
 |---|---|---|
