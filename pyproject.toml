@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "powerpath-core"
-version = "0.1.0"
+version = "0.2.0"
 description = "PowerPath 共享财务口径内核：NPV / 回收期 / LCOE / 累计现金流 + 单位换算（纯数学，无单位假设）"
 readme = "README.md"
 requires-python = ">=3.10"
