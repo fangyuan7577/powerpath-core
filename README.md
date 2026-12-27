@@ -1,5 +1,7 @@
 # powerpath-core · PowerPath 共享财务口径内核
 
+[![CI](https://github.com/fangyuan7577/powerpath-core/actions/workflows/ci.yml/badge.svg)](https://github.com/fangyuan7577/powerpath-core/actions)
+
 > 纯 Python + numpy 的**财务口径内核**。只收「纯数学、无单位假设」的财务原语，
 > 供 PowerPath 家族各仓（wss-capopt / pv-calc 等）通过**各自的薄适配层**复用，避免口径各写一份、各自漂移。
 >

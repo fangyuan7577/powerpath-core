@@ -24,7 +24,7 @@ from .finance import (
     npv,
     payback,
 )
-from .units import kwh_to_mwh, kw_to_mw, mwh_to_kwh, mw_to_kw
+from .units import kw_to_mw, kwh_to_mwh, mw_to_kw, mwh_to_kwh
 
 __version__ = "0.1.0"
 
