@@ -50,6 +50,7 @@
 | pv-calc | `src/powerpath_core/` | 顶层包名（PyInstaller exe 自包含，唯一来源，无外部回退） |
 
 - **同步内容**：`finance.py` / `units.py` / `__init__.py` 三份 `.py` 逐字节一致；`LICENSE` 来自本仓库根。
-- **同步流程**：改 core → 升版本 + tag → 把三份 `.py` 与 `LICENSE` 复制进各仓 vendor → 跑各仓全套测试。
+- **同步命令**：core 根执行 `python scripts/sync_vendor.py`（复制 + 逐字节校验 + 生成各仓 `VENDORED.sha256`）；`--check` 只校验不复制。
+- **同步流程**：改 core → 升版本 + tag → `python scripts/sync_vendor.py` → 跑各仓全套测试。
 - **守护**：wss 有 `tests/test_vendor_core.py`（外部 vs vendor 逐值等价）；pv-calc 有 `src/test_vendor_core.py`（vendor 冒烟 + 委托等价 + 哨兵）。
 - **禁止**：产品仓单独改 vendor 副本的任何实现；发现漂移以本仓为准回写。

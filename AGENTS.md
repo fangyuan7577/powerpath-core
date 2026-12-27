@@ -30,8 +30,9 @@
 - **以本仓库 tag 所指提交为唯一源**，产品仓不得单独改动 vendor 副本。
 - 接入位置：wss-capopt → `wss_capopt/_vendor/powerpath_core/`；pv-calc → `src/powerpath_core/`。
 - 同步内容：`finance.py` / `units.py` / `__init__.py` 三份 `.py` 逐字节一致 + 根目录 `LICENSE`。
-- 同步流程：改 core → 升版本 + tag → 把三份 `.py` 与 `LICENSE` 复制进各仓 vendor → 跑各仓全套测试。
-- 发现漂移以本仓为准回写；产品仓有守护测试（wss `tests/test_vendor_core.py`、pv-calc `src/test_vendor_core.py`）。
+- **同步命令**：在 core 根执行 `python scripts/sync_vendor.py`（复制 + 逐字节校验 + 生成 `VENDORED.sha256`）；`python scripts/sync_vendor.py --check` 只校验不复制，用于 CI / 手工查漂移。
+- 同步流程：改 core → 升版本 + tag → `python scripts/sync_vendor.py` → 跑各仓全套测试。
+- 发现漂移以本仓为准回写；产品仓有守护测试（wss `tests/test_vendor_core.py`、pv-calc `src/test_vendor_core.py`，均含「逐字节一致」校验）。
 
 ## 4. 环境与命令
 
