@@ -43,7 +43,14 @@ DEFAULT_TARGETS: list[str] = [
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """计算文件的 SHA256，按 LF 换行归一化（与平台无关）。
+
+    磁盘上 Windows 用 CRLF、git 仓库/CI 用 LF；若直接对原始字节取 hash，
+    同一文件在不同 autocrlf 设置下 hash 不同，导致 VENDORED.sha256 不稳定。
+    归一化为 LF 后，hash 只反映内容、不反映换行符。
+    """
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def manifest_lines(core_root: Path) -> list[str]:
