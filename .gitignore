@@ -6,3 +6,7 @@ build/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+
+# 过程文档（不入库）
+NEXT_PROMPT.md
+PROJECT_STATE.md
