@@ -1,5 +1,7 @@
 # powerpath-core · PowerPath 共享财务口径内核
 
+> 🧭 PowerPath 家族（规划 / 售前 / 运维 + 共享内核）导航见 [docs/FAMILY.md](docs/FAMILY.md)。
+
 [![CI](https://github.com/fangyuan7577/powerpath-core/actions/workflows/ci.yml/badge.svg)](https://github.com/fangyuan7577/powerpath-core/actions)
 
 > 纯 Python + numpy 的**财务口径内核**。只收「纯数学、无单位假设」的财务原语，
