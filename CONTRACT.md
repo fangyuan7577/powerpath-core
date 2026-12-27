@@ -39,3 +39,17 @@
 
 - 当前 `0.1.0`，不做 PyPI 发布；接入用本地 editable（`pip install -e ../powerpath-core`）或 vendor。
 - 破坏性变更（改函数签名/口径）→ 升 minor，并在本文件记录迁移说明。
+
+## 7. vendor 规则（唯一源）
+
+**以本仓库 tag `v0.1.0` 所指提交为唯一源**，产品仓不得单独改动 vendor 副本。
+
+| 接入仓 | vendor 位置 | 方式 |
+|---|---|---|
+| wss-capopt | `wss_capopt/_vendor/powerpath_core/` | 独立命名空间；`metrics.py` 优先外部 editable、缺失回退 vendor |
+| pv-calc | `src/powerpath_core/` | 顶层包名（PyInstaller exe 自包含，唯一来源，无外部回退） |
+
+- **同步内容**：`finance.py` / `units.py` / `__init__.py` 三份 `.py` 逐字节一致；`LICENSE` 来自本仓库根。
+- **同步流程**：改 core → 升版本 + tag → 把三份 `.py` 与 `LICENSE` 复制进各仓 vendor → 跑各仓全套测试。
+- **守护**：wss 有 `tests/test_vendor_core.py`（外部 vs vendor 逐值等价）；pv-calc 有 `src/test_vendor_core.py`（vendor 冒烟 + 委托等价 + 哨兵）。
+- **禁止**：产品仓单独改 vendor 副本的任何实现；发现漂移以本仓为准回写。
