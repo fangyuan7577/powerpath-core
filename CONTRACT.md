@@ -17,19 +17,22 @@
 
 | 函数 | 输入 | 输出 | 边界行为 |
 |---|---|---|---|
-| `npv(cashflows, rate)` | 含 year0 的现金流数组 | float | `rate<=-1` 抛 ValueError |
-| `payback(cashflows)` | 含 year0 的现金流数组 | float（年） | 未回本返回 `inf` |
-| `discounted_payback(cashflows, rate)` | 含 year0 的现金流数组 | float（年） | 未回本 `inf`；`rate<=-1` 抛 ValueError |
-| `lcoe(capex, opex_yearly, energy_kwh_yearly, rate)` | capex（year0，不折现）+ 逐年 opex + 逐年 kWh | float（元/kWh） | 折现发电量<=0 → `inf`；`rate<=-1` 抛 ValueError |
-| `cumulative_cashflow(cashflows)` | 含 year0 的现金流数组 | ndarray | — |
-| `irr_bisection(cashflows)` | 含 year0 的现金流数组 | float | 同号/无变号 → `nan` |
+| `npv(cashflows, rate)` | 含 year0 的现金流数组 | float | `rate<=-1` 抛 ValueError；**空数组抛 ValueError** |
+| `payback(cashflows)` | 含 year0 的现金流数组 | float（年） | 未回本返回 `inf`；**空数组抛 ValueError** |
+| `discounted_payback(cashflows, rate)` | 含 year0 的现金流数组 | float（年） | 未回本 `inf`；`rate<=-1` 抛 ValueError；**空数组抛 ValueError** |
+| `lcoe(capex, opex_yearly, energy_kwh_yearly, rate)` | capex（year0，不折现）+ 逐年 opex + 逐年 kWh | float（元/kWh） | 折现发电量<=0 → `inf`；`rate<=-1` 抛 ValueError；**空发电量序列抛 ValueError** |
+| `cumulative_cashflow(cashflows)` | 含 year0 的现金流数组 | ndarray | **空数组抛 ValueError** |
+| `irr_bisection(cashflows)` | 含 year0 的现金流数组 | float | 同号/无变号 → `nan`；**空数组抛 ValueError** |
+
+> **空输入口径（2026-12-27 硬化）**：所有财务原语对「长度 0 的现金流/发电量」一律**显式抛 ValueError**，不再静默返回 `0.0` / `inf` / `nan`。理由：空输入属调用方错误，静默值会污染结果且无法追溯。适配层若可能收到空输入，需先做非空检查或 `try/except ValueError` 兜底（见 §4）。
 
 ## 4. 调用方（适配层）必须自己做的事
 
 1. **单位换算**：如 wss 的 MWh→kWh 用 `units.mwh_to_kwh`；pv-calc 若 kW/kWh 则无需换算。
 2. **opex 年增长展开**：如 pv-calc 的 `opex_growth_pct` 要自己展开成逐年 `opex_yearly` 序列再传给 `lcoe`。
 3. **哨兵映射**：内核返回 `inf` / 抛 ValueError 的地方，适配层按各自约定映射（如 pv-calc 把 `inf`→`None`、非法 rate→`None`）。
-4. **保持公开签名与返回值不变**：接入方对内委托内核，对外 API 一个字段都不改。
+4. **空输入兜底**：适配层若可能传入空现金流/空发电量，须先做非空检查（或 `try/except ValueError`）再调用内核——内核空输入一律抛 ValueError。
+5. **保持公开签名与返回值不变**：接入方对内委托内核，对外 API 一个字段都不改。
 
 ## 5. 何时该扩展内核
 

@@ -113,3 +113,42 @@ def test_irr_bisection_npv_zero_at_root():
     cf = np.array([-1000.0, 200, 300, 400, 500])
     r = irr_bisection(cf)
     assert npv(list(cf), r) == pytest.approx(0.0, abs=1e-4)
+
+
+# ---------------- 空输入 / 非法输入口径硬化 ----------------
+# 空输入不再静默返回 0.0/inf/nan，而是显式抛 ValueError（口径可追溯）。
+# 各仓适配层会先做非空检查 / try-except 兜底，见 CONTRACT.md §4。
+
+def test_npv_empty_raises():
+    with pytest.raises(ValueError):
+        npv([], 0.1)
+
+
+def test_payback_empty_raises():
+    with pytest.raises(ValueError):
+        payback([])
+
+
+def test_discounted_payback_empty_raises():
+    with pytest.raises(ValueError):
+        discounted_payback([], 0.1)
+
+
+def test_lcoe_empty_energy_raises():
+    with pytest.raises(ValueError):
+        lcoe(100.0, 5.0, [], 0.07)
+
+
+def test_cumulative_cashflow_empty_raises():
+    with pytest.raises(ValueError):
+        cumulative_cashflow([])
+
+
+def test_irr_bisection_empty_raises():
+    with pytest.raises(ValueError):
+        irr_bisection([])
+
+
+def test_npv_single_element_still_ok():
+    # 非空单元素仍走正常路径（回归保护）
+    assert npv([-500.0], 0.5) == pytest.approx(-500.0)
